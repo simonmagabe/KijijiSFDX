@@ -1,0 +1,17 @@
+<template>
+    <div data-test-id="navigation">
+        {currentPageRef}
+    </div>
+    <lightning-button variant="brand" label="RenderNewParagraph" onclick={renderNewParagraph} data-testid="render-new-paragraph-button"></lightning-button>
+    <template if:true={showNewParagraph}>
+        <p data-testid="new-paragraph">Wow! I love tacos!</p>
+    </template>
+    <p data-testid="taco-text">{tacoStuff}</p>
+    <template for:each={tacoList} for:item="taco">
+        <p key={taco.Id} data-test-id="taco-item">{taco.TacoType}</p>
+    </template>
+
+    <template for:each={accounts.data} for:item="account">
+        <p key={account.Id} data-test-id="account-info">{account.Name}</p>
+    </template>
+</template>

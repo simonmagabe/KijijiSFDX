@@ -1,0 +1,26 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 12-15-2023
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card title="Delivery Progress" data-test-id="title">
+        <lightning-progress-indicator type="base" current-step={current} data-test-id="currentStep">
+            <lightning-progress-step label="Pending" value="Pending">
+            </lightning-progress-step>
+            <lightning-progress-step label="Shipped" value="Shipped">
+            </lightning-progress-step>
+            <lightning-progress-step label="Out for Delivery" value="Out for Delivery">
+            </lightning-progress-step>
+            <lightning-progress-step label="Delivered" value="Delivered">
+            </lightning-progress-step>
+        </lightning-progress-indicator>
+    </lightning-card>
+    <lightning-button label="Check Delivery" aria-label="Delivery" onclick={handleCheckDelivery} data-test-id="btn-check_delivery"></lightning-button>
+    <template lwc:if={showDeliveredNote}>
+        <p data-test-id="delivery_note">Item has been delivered!</p>
+    </template>
+    
+</template>
